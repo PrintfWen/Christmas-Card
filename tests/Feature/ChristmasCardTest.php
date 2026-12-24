@@ -69,7 +69,7 @@ class ChristmasCardTest extends TestCase
         $deckText = trim((string) preg_replace('/\s+/u', ' ', strip_tags($deck[1])));
 
         $this->assertSame(
-            'Pahingi naman ng Graham Cake at Salad niyo.',
+            'Pahingi naman ng Graham Cake',
             $deckText,
         );
 

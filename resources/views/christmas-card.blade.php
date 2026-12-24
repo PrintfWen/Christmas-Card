@@ -50,11 +50,11 @@
                     <a class="signature" href="{{ route('card') }}" aria-label="print('wen') — back to the Christmas card">print('wen')</a>
                     <span class="masthead__line" aria-hidden="true"></span>
                     <p class="masthead__folio">
-                        <span>The Merry Gazette</span>
+                        <span>Namamasko po</span>
                         <span class="masthead__star" aria-hidden="true">✦</span>
-                        <span class="folio__edition">Holiday Edition</span>
+                        <span class="folio__edition">😁</span>
                         <span class="masthead__star folio__vol" aria-hidden="true">✦</span>
-                        <span class="folio__vol">Vol. XII · No. 25</span>
+                        <span class="folio__vol">🌟</span>
                     </p>
                 </header>
                 <div class="rule-double" aria-hidden="true"></div>
@@ -91,8 +91,8 @@
                     </div>
 
                     <p class="deck">
-                        <span class="deck__lead">Pahingi naman ng <span class="deck__mark">Graham Cake</span> at <span class="deck__mark deck__mark--blush">Salad</span></span>
-                        niyo.
+                        <span class="deck__lead">Pahingi naman ng <span class="deck__mark">Graham Cake</span></span>
+                         <!-- at <span class="deck__mark deck__mark--blush">Salad</span> niyo. -->
                     </p>
 
                     <div class="hero-actions">
