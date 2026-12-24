@@ -1,0 +1,506 @@
+/* ==========================================================================
+   Greeting popup — a stamped note card, plus celebratory sparkles
+   ========================================================================== */
+
+.modal-open,
+.modal-open body {
+    overflow: hidden;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.modal__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(70% 60% at 50% 40%, rgb(41 39 37 / 0.46), rgb(41 39 37 / 0.68)),
+        var(--color-ink);
+    background-blend-mode: multiply;
+}
+
+.modal__card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 478px);
+    max-height: calc(100svh - 32px);
+    padding: clamp(22px, 4.2vw, 34px) clamp(20px, 4.2vw, 34px) clamp(20px, 3.4vw, 28px);
+    overflow-y: auto;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 18px;
+    background:
+        linear-gradient(180deg, rgb(255 250 242 / 0.96), rgb(248 241 231 / 0.98)),
+        var(--color-cream);
+    box-shadow:
+        8px 8px 0 var(--color-gold),
+        0 26px 60px rgb(0 0 0 / 0.24);
+    animation: modal-card-in 0.46s var(--ease-spring) both;
+}
+
+/* A little airmail-style edge along the top of the note */
+.modal__card::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    right: 64px;
+    left: 30px;
+    height: 4px;
+    border-radius: 99px;
+    background: repeating-linear-gradient(
+        115deg,
+        var(--color-holly) 0 9px,
+        transparent 9px 14px,
+        var(--color-forest) 14px 23px,
+        transparent 23px 28px
+    );
+    opacity: 0.75;
+}
+
+.modal__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal__close:hover {
+    background: var(--color-blush);
+    color: var(--color-burgundy);
+    transform: rotate(90deg) scale(1.05);
+}
+
+.modal__close svg {
+    width: 15px;
+    height: 15px;
+}
+
+.modal__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    color: var(--color-burgundy);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.modal__eyebrow::before {
+    content: '✦';
+    color: var(--color-gold-deep);
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.modal__title {
+    margin: 0 42px 10px 0;
+    color: var(--color-forest);
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 5.4vw, 2.35rem);
+    font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 72;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.modal__title em {
+    color: var(--color-burgundy);
+    font-weight: 480;
+}
+
+.modal__intro {
+    margin: 0 0 18px;
+    color: var(--color-ink-soft);
+    font-size: 0.925rem;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Form
+   -------------------------------------------------------------------------- */
+
+.greeting-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.field label {
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.field__optional {
+    color: var(--color-ink-soft);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: none;
+}
+
+.field__counter {
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s ease;
+}
+
+.field__counter.is-near {
+    color: var(--color-gold-deep);
+    font-weight: 500;
+}
+
+.field__counter.is-over {
+    color: var(--color-holly);
+    font-weight: 500;
+}
+
+.field input[type='text'],
+.field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--ink-line-strong);
+    border-radius: 11px;
+    background: rgb(255 253 249 / 0.9);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.45;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field textarea {
+    min-height: 106px;
+    resize: vertical;
+}
+
+.field input[type='text']::placeholder,
+.field textarea::placeholder {
+    color: #988d82;
+    opacity: 1;
+}
+
+.field input[type='text']:hover,
+.field textarea:hover {
+    border-color: var(--color-ink);
+}
+
+.field input[type='text']:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--color-burgundy);
+    background: #fffdf9;
+    box-shadow: 0 0 0 3px rgb(216 175 104 / 0.45);
+}
+
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+    border-color: var(--color-holly);
+    box-shadow: 0 0 0 3px rgb(198 91 84 / 0.16);
+}
+
+.field__error {
+    margin: 0;
+    color: var(--color-burgundy);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.45;
+}
+
+/* Honeypot field: invisible to people, tempting to bots */
+.hp-field {
+    position: absolute !important;
+    top: auto !important;
+    left: -10000px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+.greeting-form__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.cta--submit {
+    padding: 14px 22px;
+    font-size: 0.97rem;
+}
+
+.cta--submit:disabled {
+    cursor: wait;
+    opacity: 0.76;
+    box-shadow: 2px 2px 0 var(--color-gold);
+    transform: translate(2px, 2px);
+}
+
+.cta--submit .cta__arrow {
+    transition: transform 0.25s var(--ease-out-soft);
+}
+
+.cta--submit:hover .cta__arrow {
+    transform: translateX(4px);
+}
+
+.cta--quiet {
+    border: 1.5px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: 3px 3px 0 var(--color-gold);
+}
+
+.cta--quiet:hover {
+    background: var(--color-paper-deep);
+    color: var(--color-ink);
+}
+
+.form-status {
+    margin: 0;
+    padding: 8px 11px;
+    border: 1px solid rgb(118 47 59 / 0.35);
+    border-radius: 9px;
+    background: rgb(235 209 203 / 0.5);
+    color: var(--color-burgundy-deep);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.greeting-form__fineprint {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Success note
+   -------------------------------------------------------------------------- */
+
+.greeting-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.greeting-success__seal {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 4px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-burgundy);
+    color: var(--color-gold);
+    box-shadow: 4px 4px 0 var(--color-gold);
+    animation: seal-pop 0.6s var(--ease-spring) both;
+}
+
+.greeting-success__seal svg {
+    width: 27px;
+    height: 27px;
+}
+
+.greeting-success .modal__title {
+    margin-right: 0;
+    margin-bottom: 2px;
+}
+
+.greeting-success__message {
+    margin: 0 0 10px;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 3.6vw, 1.34rem);
+    font-variation-settings: 'SOFT' 40, 'opsz' 40;
+    font-weight: 450;
+    letter-spacing: -0.012em;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   Transitions + keyframes
+   -------------------------------------------------------------------------- */
+
+.modal-enter {
+    transition: opacity 0.28s ease;
+}
+
+.modal-enter-start {
+    opacity: 0;
+}
+
+.modal-enter-end {
+    opacity: 1;
+}
+
+.modal-leave {
+    transition: opacity 0.2s ease;
+}
+
+.modal-leave-start {
+    opacity: 1;
+}
+
+.modal-leave-end {
+    opacity: 0;
+}
+
+@keyframes modal-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(22px) rotate(-1.3deg) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes seal-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) rotate(-25deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.12) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@media (max-width: 520px) {
+    .modal {
+        align-items: end;
+        padding: 12px;
+    }
+
+    .modal__card {
+        width: 100%;
+        max-height: calc(100svh - 24px);
+        padding: 26px 20px 22px;
+        border-radius: 18px;
+        box-shadow:
+            5px 5px 0 var(--color-gold),
+            0 18px 44px rgb(0 0 0 / 0.26);
+    }
+
+    .modal__card::before {
+        right: 58px;
+        left: 22px;
+    }
+
+    .modal__close {
+        top: 14px;
+        right: 14px;
+    }
+
+    .greeting-form__footer .cta--submit {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Sparkle particles spawned by JS (fixed, click-through, self-removing)
+   -------------------------------------------------------------------------- */
+
+.sparkle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 110;
+    display: block;
+    width: var(--size, 14px);
+    height: var(--size, 14px);
+    margin: calc(var(--size, 14px) / -2) 0 0 calc(var(--size, 14px) / -2);
+    color: var(--color-gold);
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: sparkle-fly var(--duration, 820ms) cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+
+.sparkle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.sparkle--round {
+    border-radius: 50%;
+    background: currentColor;
+}
+
+@keyframes sparkle-fly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.35) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(calc(var(--dx) * 0.38), calc(var(--dy) * 0.5 - 10px)) scale(1.05) rotate(calc(var(--rot) * 0.35));
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.55) rotate(var(--rot));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal__card,
+    .greeting-success__seal {
+        animation: none !important;
+    }
+
+    .sparkle {
+        display: none !important;
+    }
+}

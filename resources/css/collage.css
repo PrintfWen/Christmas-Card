@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Cut-paper collage — illustration frame, float layers, interactive decos
+   ========================================================================== */
+
+.collage {
+    --px: 0px;
+    --py: 0px;
+    position: relative;
+    grid-area: collage;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    max-width: 640px;
+    margin-block: auto;
+    animation: collage-in 1.05s var(--ease-out-soft) 0.28s both;
+}
+
+.collage__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 22px 26px rgb(41 39 37 / 0.09));
+}
+
+/* Parallax layers: --px / --py are set by JS (in px), --depth is a unitless factor */
+.collage__layer {
+    transform: translate(calc(var(--px) * var(--depth, 0)), calc(var(--py) * var(--depth, 0)));
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.collage__float {
+    animation: float-y 6.5s ease-in-out infinite;
+}
+
+.collage__float--slow {
+    animation-duration: 8.5s;
+    animation-delay: -2.4s;
+}
+
+.collage__float--late {
+    animation-duration: 7.4s;
+    animation-delay: -4.1s;
+}
+
+.collage__twinkle {
+    animation: twinkle 4.2s ease-in-out infinite;
+}
+
+.collage__twinkle--late {
+    animation-delay: -2s;
+}
+
+.collage__twinkle--slower {
+    animation-duration: 6s;
+    animation-delay: -1.2s;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive decorations (keyboard + pointer)
+   -------------------------------------------------------------------------- */
+
+.deco {
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.deco__halo {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.deco:hover .deco__halo,
+.deco:focus-visible .deco__halo,
+.deco.is-poked .deco__halo {
+    opacity: 0.9;
+}
+
+.deco__body {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+}
+
+.deco[data-deco='star'] .deco__body {
+    transform-origin: 50% 50%;
+}
+
+.deco[data-deco='star']:hover .deco__body {
+    transform: rotate(14deg) scale(1.1);
+    transition: transform 0.35s var(--ease-spring);
+}
+
+.deco[data-deco='bell'] .deco__body {
+    transform-origin: 50% 4%;
+}
+
+.deco.is-poked .deco__body {
+    animation: deco-pop 0.62s var(--ease-spring);
+}
+
+.deco[data-deco='bell'].is-poked .deco__body {
+    animation: bell-swing 1s ease-in-out;
+}
+
+.deco[data-deco='bauble'].is-poked .deco__body {
+    animation: bauble-bob 0.85s var(--ease-spring);
+}
+
+.deco[data-deco='gift'].is-poked .deco__body,
+.deco[data-deco='parcel'].is-poked .deco__body {
+    animation: gift-shake 0.7s ease-in-out;
+}
+
+.deco[data-deco='tree'].is-poked .deco__body {
+    animation: tree-sway 0.95s ease-in-out;
+}
+
+.deco[data-deco='star'].is-poked .deco__body {
+    animation: star-twirl 0.95s var(--ease-out-soft);
+}
+
+.deco[data-deco='flake']:hover .deco__body {
+    transform: rotate(22deg) scale(1.12);
+    transition: transform 0.35s var(--ease-spring);
+}
+
+.deco[data-deco='flake'].is-poked .deco__body {
+    animation: flake-scatter 0.9s var(--ease-out-soft);
+}
+
+@keyframes collage-in {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.955) rotate(1.4deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+@keyframes float-y {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(1.6deg);
+    }
+}
+
+@keyframes deco-pop {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(1.07) rotate(-2deg);
+    }
+    68% {
+        transform: scale(0.97) rotate(1deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes bell-swing {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    15% {
+        transform: rotate(15deg);
+    }
+    35% {
+        transform: rotate(-12deg);
+    }
+    55% {
+        transform: rotate(8deg);
+    }
+    75% {
+        transform: rotate(-4deg);
+    }
+    90% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes bauble-bob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    30% {
+        transform: translateY(-12px) rotate(-4deg);
+    }
+    58% {
+        transform: translateY(2px) rotate(3deg);
+    }
+    80% {
+        transform: translateY(-4px) rotate(-1.5deg);
+    }
+}
+
+@keyframes gift-shake {
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+    18% {
+        transform: rotate(-4deg) scale(1.03);
+    }
+    36% {
+        transform: rotate(4deg) scale(1.03);
+    }
+    54% {
+        transform: rotate(-2.5deg) scale(1.015);
+    }
+    72% {
+        transform: rotate(2deg) scale(1.01);
+    }
+    88% {
+        transform: rotate(-1deg) scale(1);
+    }
+}
+
+@keyframes tree-sway {
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+    22% {
+        transform: rotate(-2.1deg) scale(1.015);
+    }
+    48% {
+        transform: rotate(1.8deg) scale(1.015);
+    }
+    72% {
+        transform: rotate(-1deg) scale(1.008);
+    }
+    88% {
+        transform: rotate(0.6deg) scale(1.004);
+    }
+}
+
+@keyframes star-twirl {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    45% {
+        transform: rotate(190deg) scale(1.32);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes flake-scatter {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    38% {
+        transform: translate(8px, -14px) rotate(140deg) scale(1.22);
+        opacity: 0.72;
+    }
+    70% {
+        transform: translate(-4px, -4px) rotate(280deg) scale(0.92);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg) scale(1);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .collage {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .collage__float,
+    .collage__twinkle,
+    .deco .deco__body {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .collage__layer {
+        transform: none !important;
+        transition: none !important;
+    }
+}

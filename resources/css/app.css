@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+@import './card.css';
+@import './collage.css';
+@import './player.css';
+@import './overlays.css';
+
+@source '../views/**/*.blade.php';
+
+/* --------------------------------------------------------------------------
+   Typefaces (self-hosted, SIL Open Font License — see /fonts/licenses)
+   -------------------------------------------------------------------------- */
+
+@font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/fraunces-italic-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('/fonts/dm-sans-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'DM Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/dm-mono-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'DM Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/dm-mono-500-latin.woff2') format('woff2');
+}
+
+/* --------------------------------------------------------------------------
+   Design tokens — "The Merry Gazette" editorial Christmas palette
+   -------------------------------------------------------------------------- */
+
+@theme {
+    --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --color-paper: #f8f1e7;
+    --color-paper-deep: #efe2d0;
+    --color-cream: #fffaf2;
+    --color-burgundy: #762f3b;
+    --color-burgundy-deep: #5c212c;
+    --color-forest: #28513d;
+    --color-forest-deep: #1e3f30;
+    --color-holly: #c65b54;
+    --color-gold: #d8af68;
+    --color-gold-deep: #b98b43;
+    --color-blush: #ebd1cb;
+    --color-ink: #292725;
+    --color-ink-soft: #5f574f;
+}
